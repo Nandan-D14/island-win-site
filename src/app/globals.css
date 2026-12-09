@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg: #0a0b0f;
+  --surface: #12131a;
+  --surface-2: #181a24;
+  --border: rgba(255, 255, 255, 0.085);
+  --border-hi: rgba(255, 255, 255, 0.18);
+  --amber: #ff9f0a;
+  --amber-soft: rgba(255, 159, 10, 0.14);
+  --text: #ffffff;
+  --muted: #989ba8;
+  --dim: #626573;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+body {
+  font-family: var(--font-inter), "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono), "Cascadia Code", "Consolas", monospace;
+}
+
+/* Exact Liquid Glass matching Island's MainWindow.xaml Pill */
+@layer components {
+  .island-glass {
+    background: linear-gradient(180deg, rgba(18, 19, 25, 0.86) 0%, rgba(7, 8, 12, 0.94) 100%);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+      0 22px 60px rgba(0, 0, 0, 0.68),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  .island-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 54% 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 70%, transparent 100%);
+  }
+
+  /* Windows 11 Mica / Acrylic Taskbar */
+  .win11-taskbar {
+    background: rgba(16, 17, 22, 0.82);
+    backdrop-filter: blur(26px) saturate(180%);
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Unified Surface Card (One Brand, One Theme) */
+  .brand-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    transition: border-color 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+  }
+
+  .brand-card:hover {
+    border-color: rgba(255, 159, 10, 0.32);
+    transform: translateY(-3px);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 159, 10, 0.06);
+  }
+}
+
+@keyframes eqPulse {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+
+.eq-bar {
+  transform-origin: center;
+  animation: eqPulse 0.85s ease-in-out infinite;
+}
+
+@keyframes shimmerAmber {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.amber-shimmer {
+  background: linear-gradient(90deg, #5e6170 0%, #8a8d9e 35%, #ffbf52 50%, #8a8d9e 65%, #5e6170 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerAmber 4.5s linear infinite;
+}
