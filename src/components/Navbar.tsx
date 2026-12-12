@@ -17,21 +17,21 @@ export function Navbar({ release }: { release: ReleaseManifest }) {
       <div className="relative mx-auto flex max-w-[1160px] items-center justify-center px-4 pt-5">
         {/* Centered floating Liquid Glass nav pill */}
         <nav className="island-glass relative flex items-center gap-4 overflow-hidden rounded-full px-3.5 py-2 sm:gap-6 sm:px-5">
-          <a href="#" className="flex items-center gap-2.5 text-[14.5px] font-bold tracking-tight text-white">
-            <img src="/logo.png" alt="Island" className="h-7 w-7 rounded-full ring-1 ring-[#ff9f0a]/45" />
+          <a href="#" className="flex items-center gap-2.5 text-[14.5px] font-bold tracking-tight text-[#1c1c1e]">
+            <img src="/logo.png" alt="Island" className="h-7 w-7 rounded-full ring-1 ring-[#ad314d]/25" />
             <span>Island</span>
           </a>
 
-          <div className="hidden items-center gap-5 text-[13.5px] font-medium text-[#989ba8] sm:flex">
-            <a href="#live-demo" className="transition hover:text-white">Interactive Demo</a>
-            <a href="#use-cases" className="transition hover:text-white">Use Cases</a>
-            <a href="#privacy" className="transition hover:text-white">Safety</a>
-            <a href="#faq" className="transition hover:text-white">FAQ</a>
+          <div className="hidden items-center gap-5 text-[13.5px] font-medium text-[#4a4a4a] sm:flex">
+            <a href="#live-demo" className="transition hover:text-[#111111]">Interactive Demo</a>
+            <a href="#use-cases" className="transition hover:text-[#111111]">Use Cases</a>
+            <a href="#privacy" className="transition hover:text-[#111111]">Safety</a>
+            <a href="#faq" className="transition hover:text-[#111111]">FAQ</a>
           </div>
 
           <a
             href={release.url}
-            className="inline-flex items-center gap-2 rounded-full bg-[#ff9f0a] px-3.5 py-1.5 text-[13px] font-semibold text-[#0b0c10] transition hover:brightness-110 active:scale-[0.97]"
+            className="inline-flex items-center gap-2 rounded-full border-2 border-[#141414] bg-[#d92b4b] px-4 py-1.5 text-[13px] font-bold text-white shadow-[3px_3px_0_#141414] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#141414] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0_#141414]"
           >
             <WinIcon className="h-3 w-3" />
             <span>Download</span>

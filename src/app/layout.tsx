@@ -28,16 +28,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${mono.variable}`}>
-      <body className="bg-[#0a0b0f] text-white selection:bg-[#ff9f0a]/30 selection:text-white">
-        {/* Subtle single-brand warm ambient top glow echoing the cat logo */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[560px]"
-          style={{
-            background:
-              "radial-gradient(55% 65% at 50% -10%, rgba(255, 159, 10, 0.11), transparent 72%)",
-          }}
-        />
+      <body className="site-theme selection:bg-[#ad314d]/20 selection:text-[#222222]">
         {children}
       </body>
     </html>
