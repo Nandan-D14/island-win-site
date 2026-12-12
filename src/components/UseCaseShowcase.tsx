@@ -33,15 +33,16 @@ export function UseCaseShowcase({ release }: { release: ReleaseManifest }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: "some" }}
         transition={{ duration: 0.45 }}
-        className="mx-auto mb-12 max-w-[680px] text-center"
+        className="use-case-heading mx-auto mb-12 max-w-[780px] text-center"
       >
-        <p className="mb-2.5 text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#ff9f0a]">
-          Real Daily Workflows
-        </p>
-        <h2 className="mb-3 text-[clamp(30px,4.2vw,48px)] font-bold leading-[1.08] tracking-[-0.04em] text-white">
+        <div className="mb-3 inline-flex -rotate-1 cursor-pointer select-none items-center gap-2 rounded-full border-2 border-[#141414] bg-[#fed7aa] px-3.5 py-1 text-[11.5px] font-extrabold uppercase tracking-wider text-[#141414] shadow-[3px_3px_0_#141414] transition-transform hover:rotate-1">
+          <img src="/logo.png" alt="" className="h-4 w-4 rounded-full border border-[#141414]" />
+          <span>Real Daily Workflows</span>
+        </div>
+        <h2 className="mx-auto mb-3 max-w-[760px] text-[clamp(28px,4.2vw,40px)] font-extrabold leading-[1.08] tracking-[-0.04em] text-[#141414]">
           Built for how you actually work on Windows
         </h2>
-        <p className="text-[15.5px] text-[#989ba8]">
+        <p className="mx-auto max-w-[740px] text-[15.5px] leading-[1.5] text-[#555555]">
           One consistent Liquid Glass hub that stays tucked at the top of your monitor until you hover, speak, or press a hotkey.
         </p>
       </motion.div>
@@ -57,24 +58,24 @@ export function UseCaseShowcase({ release }: { release: ReleaseManifest }) {
           className="brand-card group grid grid-cols-1 items-center gap-7 p-7 md:col-span-6 md:grid-cols-2 md:p-8"
         >
           <div>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#ff9f0a]/30 bg-[#ff9f0a]/10 px-3 py-1 text-[11.5px] font-semibold text-[#ffbf52]">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#ad314d]/20 bg-[#ad314d]/10 px-3 py-1 text-[11.5px] font-semibold text-[#ad314d]">
               <PenTool className="h-3.5 w-3.5" />
               <span>Ctrl + Shift + D · Bidirectional Overlay</span>
             </div>
-            <h3 className="mb-3 text-[clamp(24px,3vw,32px)] font-bold leading-[1.12] tracking-[-0.03em] text-white">
+            <h3 className="mb-3 text-[clamp(25px,3vw,32px)] font-bold leading-[1.12] tracking-[-0.03em] text-[#222222]">
               Draw to explain. Let Gemini draw back on your screen.
             </h3>
-            <p className="mb-6 text-[14.5px] leading-[1.55] text-[#989ba8]">
+            <p className="mb-6 text-[15.5px] leading-[1.5] text-[#555555]">
               Circle an error in VS Code, sketch over a chart, or underline a formula—Island composites your ink with your screen automatically. When Gemini answers, it draws animated click-through arrows, boxes, and numbered steps right over your Windows apps.
             </p>
             <div className="flex flex-wrap gap-2">
-              <span className="rounded-full border border-white/10 bg-[#181a24] px-3.5 py-1.5 text-[12.5px] text-white/85">
+              <span className="rounded-full border border-[rgba(89,46,63,0.12)] bg-white/60 px-3.5 py-1.5 text-[12.5px] text-[#4a4a4a]">
                 Click-through WS_EX_TRANSPARENT
               </span>
-              <span className="rounded-full border border-white/10 bg-[#181a24] px-3.5 py-1.5 text-[12.5px] text-white/85">
+              <span className="rounded-full border border-[rgba(89,46,63,0.12)] bg-white/60 px-3.5 py-1.5 text-[12.5px] text-[#4a4a4a]">
                 0..1000 DPI-Safe Coords
               </span>
-              <span className="rounded-full border border-dashed border-[#ff9f0a]/40 px-3.5 py-1.5 text-[12.5px] text-[#ffbf52]">
+              <span className="rounded-full border border-dashed border-[#ad314d]/30 bg-white/40 px-3.5 py-1.5 text-[12.5px] text-[#ad314d]">
                 Works in Voice &amp; Chat
               </span>
             </div>
@@ -338,7 +339,7 @@ export function UseCaseShowcase({ release }: { release: ReleaseManifest }) {
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href={release.url}
-                className="inline-flex h-[46px] items-center gap-2 rounded-full bg-[#ff9f0a] px-6 text-[14px] font-bold text-[#0b0c10] transition hover:brightness-110 active:scale-[0.98]"
+                className="inline-flex h-[46px] items-center gap-2 rounded-full bg-gradient-to-b from-[#b53250] to-[#94203b] px-6 text-[14px] font-bold text-white shadow-[0_8px_24px_rgba(148,32,60,0.28)] transition hover:brightness-110 active:scale-[0.98]"
               >
                 <Download className="h-4 w-4" />
                 <span>Download v{release.version} ({release.size_mb} MB)</span>
@@ -356,7 +357,8 @@ export function UseCaseShowcase({ release }: { release: ReleaseManifest }) {
             </div>
           </div>
 
-          <div className="space-y-3 rounded-[18px] border border-white/8 bg-[#0b0c10] p-5 text-[13px]">
+          <div className="relative space-y-3 rounded-[16px] border-2 border-[#141414] bg-[#fffdf8] p-5 text-[13px] shadow-[4px_4px_0_#141414]">
+            <div className="zine-tape -top-3 right-6 rotate-3" />
             {[
               { n: "1", t: "Extract & run Island.exe", d: "Installs cleanly to %LOCALAPPDATA% — no admin prompt needed." },
               { n: "2", t: "Paste your free Gemini key", d: "Encrypted locally via Windows DPAPI on first run." },

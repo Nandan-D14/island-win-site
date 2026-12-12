@@ -43,7 +43,7 @@ interface Stroke {
 
 const SWATCHES = ["#ff9f0a", "#ff453a", "#32ade6", "#30d158", "#ffffff"];
 
-const SCENARIOS: { id: IslandMode; label: string; shortcut: string }[] = [
+export const SCENARIOS: { id: IslandMode; label: string; shortcut: string }[] = [
   { id: "expanded", label: "Hover Island Hub", shortcut: "Hover top" },
   { id: "canvas", label: "Screen Canvas", shortcut: "Ctrl+Shift+D" },
   { id: "voice", label: "Gemini Live Voice", shortcut: "Alt × 2" },
@@ -220,7 +220,7 @@ export function WindowsIslandStage() {
             : { width: "min(340px, 86%)", borderRadius: "0 0 18px 18px" };
 
   return (
-    <div id="live-demo" className="mx-auto max-w-[1000px] px-4">
+    <div id="live-demo" className="demo-section mx-auto max-w-[1000px] px-4">
       {/* Interactive Scenario Selector Above the Windows 11 Monitor */}
       <div className="mb-5 flex flex-wrap items-center justify-center gap-2">
         {SCENARIOS.map((s) => {
@@ -250,7 +250,7 @@ export function WindowsIslandStage() {
       </div>
 
       {/* Authentic Windows 11 Monitor Frame */}
-      <div className="relative overflow-hidden rounded-[22px] border border-white/14 bg-[#0d0e13] p-[6px] shadow-[0_40px_120px_rgba(0,0,0,0.85),0_0_80px_rgba(255,159,10,0.08)]">
+      <div className="monitor-frame relative overflow-hidden rounded-[22px] border border-white/14 bg-[#0d0e13] p-[6px] shadow-[0_40px_120px_rgba(0,0,0,0.85),0_0_80px_rgba(255,159,10,0.08)]">
         <div
           className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-[16px] bg-[#0b0c10] bg-cover bg-center select-none sm:aspect-[16/9]"
           style={{ backgroundImage: "url('/win11-bg.jpg')" }}

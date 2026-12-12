@@ -34,34 +34,57 @@ export function FaqSection() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="mx-auto max-w-[980px] px-4 pb-16">
-      <h2 className="mb-10 text-center text-[clamp(48px,6.5vw,76px)] font-bold leading-none tracking-[-0.05em] text-white">
+    <section id="faq" className="mx-auto max-w-[980px] px-4 pb-16 text-center">
+      <div className="mb-3 inline-flex -rotate-2 cursor-pointer select-none items-center gap-2 rounded-full border-2 border-[#141414] bg-[#ddd6fe] px-3.5 py-1 text-[11.5px] font-extrabold uppercase tracking-wider text-[#141414] shadow-[3px_3px_0_#141414] transition-transform hover:rotate-2">
+        <img src="/logo.png" alt="" className="h-4 w-4 rounded-full border border-[#141414]" />
+        <span>Got Questions?</span>
+      </div>
+      <h2 className="faq-heading mb-10 text-center text-[clamp(48px,6.5vw,76px)] font-normal leading-none tracking-[-0.05em] text-white">
         FAQ
       </h2>
 
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3.5 text-left">
         {FAQS.map((item, idx) => {
           const isOpen = openIdx === idx;
+          const badgeColors = [
+            "bg-[#ffb800]",
+            "bg-[#a7f3d0]",
+            "bg-[#ddd6fe]",
+            "bg-[#fed7aa]",
+            "bg-[#fbcfe8]",
+            "bg-[#bae6fd]",
+          ];
+          const badgeBg = badgeColors[idx % badgeColors.length];
           return (
             <div
               key={item.q}
-              className={`rounded-[20px] border transition-colors ${
+              data-open={isOpen}
+              className={`faq-card rounded-[16px] border-2 border-[#141414] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 ${
                 isOpen
-                  ? "border-[#ff9f0a]/35 bg-[#151720]"
-                  : "border-white/8 bg-[#12131a] hover:border-white/16 hover:bg-[#151720]"
+                  ? "bg-[#fffdf8] shadow-[6px_6px_0_#141414]"
+                  : "bg-[#fffdf8]/90 shadow-[4px_4px_0_#141414]"
               }`}
             >
               <button
                 type="button"
                 onClick={() => setOpenIdx(isOpen ? null : idx)}
-                className="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left text-[15.5px] font-semibold text-white"
+                className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left text-[15.5px] font-bold text-[#141414]"
               >
-                <span>{item.q}</span>
-                <ChevronDown
-                  className={`h-5 w-5 shrink-0 text-[#ff9f0a] transition-transform duration-300 ${
-                    isOpen ? "rotate-180" : ""
+                <span className="flex items-center gap-3.5">
+                  <span
+                    className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 border-[#141414] text-[11px] font-black text-[#141414] shadow-[2px_2px_0_#141414] ${badgeBg}`}
+                  >
+                    0{idx + 1}
+                  </span>
+                  <span>{item.q}</span>
+                </span>
+                <span
+                  className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-[#141414] shadow-[2px_2px_0_#141414] transition-transform duration-300 ${
+                    isOpen ? "rotate-180 bg-[#ffb800]" : "bg-[#fffdf8]"
                   }`}
-                />
+                >
+                  <ChevronDown className="h-4 w-4 text-[#141414]" />
+                </span>
               </button>
               <div
                 className="grid transition-[grid-template-rows] duration-300 ease-out"

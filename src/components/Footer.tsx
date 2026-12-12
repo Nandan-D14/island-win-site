@@ -5,7 +5,7 @@ import type { ReleaseManifest } from "@/lib/release";
 export function Footer({ release }: { release: ReleaseManifest }) {
   return (
     <footer className="mx-auto max-w-[980px] px-4 pb-20 pt-10">
-      <div className="border-t border-white/12 pb-12 pt-14">
+      <div className="footer-panel mb-8 rounded-[20px] border-[2.5px] border-[#141414] bg-[#fffdf8] px-6 pb-8 pt-8 shadow-[6px_6px_0_#141414] sm:px-8 sm:pb-10 sm:pt-10">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-4">
           <div className="sm:col-span-1">
             <div className="mb-3 flex items-center gap-2.5 text-[15px] font-bold text-white">
