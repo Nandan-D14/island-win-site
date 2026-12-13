@@ -42,7 +42,8 @@ export function HighlightsStrip() {
         className="mb-4 inline-flex cursor-pointer select-none items-center gap-2 rounded-full border-2 border-[#141414] bg-[#a7f3d0] px-3.5 py-1 text-[11.5px] font-extrabold uppercase tracking-wider text-[#141414] shadow-[3px_3px_0_#141414] -rotate-1"
       >
         <img src="/logo.png" alt="" className="h-4 w-4 rounded-full border border-[#141414]" />
-        <span>12 Native Modules</span>
+        <span className="h-2 w-2 animate-ping rounded-full bg-[#10b981]" />
+        <span>12/12 Modules Online</span>
       </motion.div>
       <motion.h2
         initial={{ opacity: 0.98, y: 12 }}
@@ -59,23 +60,34 @@ export function HighlightsStrip() {
       </motion.h2>
 
       <div className="capability-grid mx-auto mb-10">
-        {HIGHLIGHT_ITEMS.map(({ icon: Icon, label }, i) => (
-          <motion.div
-            key={label}
-            initial={{ opacity: 0.98, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.35, delay: i * 0.03 }}
-            className="capability-card group flex cursor-pointer flex-col items-center gap-2.5 text-center hover:-rotate-2 even:hover:rotate-2"
-          >
-            <div className="capability-card__icon grid h-[50px] w-[50px] place-items-center rounded-2xl text-white/80 transition duration-300 group-hover:-translate-y-1">
-              <Icon className="h-5 w-5 stroke-[1.7]" />
-            </div>
-            <span className="capability-card__label whitespace-pre-line text-[12px] leading-[1.35] transition">
-              {label}
-            </span>
-          </motion.div>
-        ))}
+        {HIGHLIGHT_ITEMS.map(({ icon: Icon, label }, i) => {
+          const cardColors = [
+            "bg-[#fef3c7]",
+            "bg-[#ddd6fe]",
+            "bg-[#fed7aa]",
+            "bg-[#fbcfe8]",
+            "bg-[#bae6fd]",
+            "bg-[#a7f3d0]",
+          ];
+          const cardBg = cardColors[i % cardColors.length];
+          return (
+            <motion.div
+              key={label}
+              initial={{ opacity: 0.98, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.35, delay: i * 0.03 }}
+              className={`capability-card group flex cursor-pointer flex-col items-center gap-2.5 text-center hover:-rotate-2 even:hover:rotate-2 ${cardBg}`}
+            >
+              <div className="grid h-[46px] w-[46px] place-items-center rounded-xl border-2 border-[#141414] bg-[#fffdf8] text-[#141414] shadow-[2px_2px_0_#141414] transition duration-300 group-hover:-translate-y-1">
+                <Icon className="h-5 w-5 stroke-[2.1]" />
+              </div>
+              <span className="whitespace-pre-line text-[12px] font-bold leading-[1.3] text-[#141414] transition">
+                {label}
+              </span>
+            </motion.div>
+          );
+        })}
       </div>
 
       <p className="highlights-footnote amber-shimmer text-[13.5px] font-medium">

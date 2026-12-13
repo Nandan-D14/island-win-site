@@ -250,11 +250,37 @@ export function WindowsIslandStage() {
       </div>
 
       {/* Authentic Windows 11 Monitor Frame */}
-      <div className="monitor-frame relative overflow-hidden rounded-[22px] border border-white/14 bg-[#0d0e13] p-[6px] shadow-[0_40px_120px_rgba(0,0,0,0.85),0_0_80px_rgba(255,159,10,0.08)]">
+      <div className="monitor-frame relative mt-10 rounded-[22px] border-[3px] border-[#141414] bg-[#141414] p-[10px] shadow-[10px_10px_0_#d92b4b]">
+        <span className="absolute -top-7 left-1/2 z-20 -translate-x-1/2 -rotate-1 rounded-full border-2 border-[#141414] bg-[#ffb800] px-3.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-[#141414] shadow-[3px_3px_0_#141414]">
+          ⚡ Interactive Live Demo
+        </span>
         <div
-          className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-[16px] bg-[#0b0c10] bg-cover bg-center select-none sm:aspect-[16/9]"
-          style={{ backgroundImage: "url('/win11-bg.jpg')" }}
+          className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-[14px] bg-[#1d7afc] select-none sm:aspect-[16/9]"
+          style={{
+            backgroundImage: "linear-gradient(180deg, #1668e3 0%, #3b82f6 52%, #7dd3fc 100%)",
+          }}
         >
+          {/* Drifting animated fluffy SVG clouds */}
+          <motion.svg
+            animate={{ left: ["-18%", "108%"] }}
+            transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+            viewBox="0 0 120 56"
+            className="pointer-events-none absolute top-[16%] z-0 h-14 w-32 text-white/85 drop-shadow-[0_4px_10px_rgba(0,0,0,0.08)]"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M26 48h68a14 14 0 0 0 3-27.7A20 20 0 0 0 58 14a18 18 0 0 0-33.5 7.5A13.5 13.5 0 0 0 26 48Z" />
+          </motion.svg>
+          <motion.svg
+            animate={{ left: ["108%", "-18%"] }}
+            transition={{ duration: 36, repeat: Infinity, ease: "linear" }}
+            viewBox="0 0 120 56"
+            className="pointer-events-none absolute bottom-[20%] z-0 h-16 w-36 text-white/75 drop-shadow-[0_4px_10px_rgba(0,0,0,0.08)]"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M26 48h68a14 14 0 0 0 3-27.7A20 20 0 0 0 58 14a18 18 0 0 0-33.5 7.5A13.5 13.5 0 0 0 26 48Z" />
+          </motion.svg>
           {/* ================= REAL ISLAND PILL (Pinned flush to top=0 of Windows 11) ================= */}
           <div className="pointer-events-none absolute inset-x-0 top-0 z-40 flex flex-col items-center">
             <motion.div
@@ -510,7 +536,7 @@ export function WindowsIslandStage() {
                       ) : (
                         <Cloud className="h-3.5 w-3.5 text-[#ff9f0a]" />
                       )}
-                      <span className="truncate text-[12.5px] font-semibold">
+                      <span className="truncate text-[12.5px] font-bold text-[#141414]">
                         {mode === "canvas" ? "Screen Canvas · Overlay Ready" : "✦ Cloud: Analyzing sales_q4.csv"}
                       </span>
                     </div>
@@ -545,7 +571,7 @@ export function WindowsIslandStage() {
           <div className="relative flex-1 overflow-hidden">
             {/* Authentic Windows 11 VS Code Window (Controls on the RIGHT: — □ ×) */}
             <div
-              className={`absolute left-1/2 w-[86%] max-w-[680px] -translate-x-1/2 overflow-hidden rounded-xl border border-white/12 bg-[#111218]/92 shadow-[0_28px_80px_rgba(0,0,0,0.65)] backdrop-blur-md transition-all duration-300 ${
+              className={`absolute left-1/2 w-[86%] max-w-[680px] -translate-x-1/2 overflow-hidden rounded-xl border border-white/25 bg-[#161b2e]/75 shadow-[0_24px_60px_rgba(0,0,0,0.55)] backdrop-blur-md transition-all duration-300 ${
                 mode === "expanded" ? "top-[42%] opacity-65" : "top-[22%] opacity-100"
               }`}
             >
