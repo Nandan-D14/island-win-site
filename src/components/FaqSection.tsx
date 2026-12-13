@@ -37,7 +37,8 @@ export function FaqSection() {
     <section id="faq" className="mx-auto max-w-[980px] px-4 pb-16 text-center">
       <div className="mb-3 inline-flex -rotate-2 cursor-pointer select-none items-center gap-2 rounded-full border-2 border-[#141414] bg-[#ddd6fe] px-3.5 py-1 text-[11.5px] font-extrabold uppercase tracking-wider text-[#141414] shadow-[3px_3px_0_#141414] transition-transform hover:rotate-2">
         <img src="/logo.png" alt="" className="h-4 w-4 rounded-full border border-[#141414]" />
-        <span>Got Questions?</span>
+        <span className="h-2 w-2 animate-pulse rounded-full bg-[#d92b4b]" />
+        <span>Quest Log · FAQ</span>
       </div>
       <h2 className="faq-heading mb-10 text-center text-[clamp(48px,6.5vw,76px)] font-normal leading-none tracking-[-0.05em] text-white">
         FAQ

@@ -12,6 +12,9 @@ import { HighlightsStrip, HIGHLIGHT_ITEMS } from "@/components/HighlightsStrip";
 import { UseCaseShowcase } from "@/components/UseCaseShowcase";
 import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
+import { PricingModal } from "@/components/PricingModal";
+import { DiffSection } from "@/components/DiffSection";
+import { ShowcaseStrip } from "@/components/ShowcaseStrip";
 
 function WinIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -24,10 +27,18 @@ function WinIcon({ className = "h-4 w-4" }: { className?: string }) {
 export default function HomePage() {
   const release = useReleaseManifest();
   const [isCatHovered, setIsCatHovered] = useState(false);
+  const [pricingOpen, setPricingOpen] = useState(false);
+  const [combo, setCombo] = useState(0);
 
   return (
     <>
-      <Navbar release={release} />
+      <Navbar release={release} onOpenPricing={() => setPricingOpen(true)} />
+      <PricingModal
+        open={pricingOpen}
+        onClose={() => setPricingOpen(false)}
+        downloadUrl={release.url}
+        version={release.version}
+      />
 
       <main>
         {/* Clean Editorial Windows 11 Hero — One Cohesive Brand */}
@@ -110,6 +121,37 @@ export default function HomePage() {
             </div>
           </motion.div>
 
+          {/* Bottom-left sticky note */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.85, rotate: -6 }}
+            animate={{ opacity: 1, scale: 1, rotate: -5 }}
+            whileHover={{ scale: 1.08, rotate: 2 }}
+            whileTap={{ scale: 0.92, rotate: -8 }}
+            transition={{ type: "spring", stiffness: 450, damping: 16 }}
+            className="absolute bottom-10 left-0 hidden cursor-pointer select-none xl:block xl:-left-16"
+          >
+            <div className="zine-tape -top-3 left-1/2 -translate-x-1/2 rotate-2" />
+            <div className="rounded-xl border-2 border-[#141414] bg-[#fef08a] px-3.5 py-2.5 text-left shadow-[4px_4px_0_#141414]">
+              <div className="text-[10px] font-black uppercase tracking-wider text-[#141414]/70">Lightweight</div>
+              <div className="text-[13px] font-extrabold text-[#141414]">8.89 MB · .NET 9</div>
+            </div>
+          </motion.div>
+
+          {/* Bottom-right zine stamp */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.85, rotate: 6 }}
+            animate={{ opacity: 1, scale: 1, rotate: 5 }}
+            whileHover={{ scale: 1.08, rotate: -2 }}
+            whileTap={{ scale: 0.92, rotate: 8 }}
+            transition={{ type: "spring", stiffness: 450, damping: 16 }}
+            className="absolute bottom-14 right-0 hidden cursor-pointer select-none xl:block xl:-right-16"
+          >
+            <div className="rounded-xl border-2 border-[#141414] bg-[#ddd6fe] px-3.5 py-2.5 text-left shadow-[4px_4px_0_#141414]">
+              <div className="text-[10px] font-black uppercase tracking-wider text-[#d92b4b]">Live AI</div>
+              <div className="text-[13px] font-extrabold text-[#141414]">Gemini + Canvas</div>
+            </div>
+          </motion.div>
+
           {/* Right die-cut Stamp sticker */}
           <motion.div
             initial={{ opacity: 0, scale: 0.8, rotate: 10 }}
@@ -125,6 +167,37 @@ export default function HomePage() {
                 <div className="text-[10px] font-black uppercase tracking-wider text-[#d92b4b]">Official</div>
                 <div className="text-[13px] font-extrabold text-[#141414]">Win 10 &amp; 11</div>
               </div>
+            </div>
+          </motion.div>
+
+          {/* Bottom-left sticky note */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.85, rotate: -6 }}
+            animate={{ opacity: 1, scale: 1, rotate: -5 }}
+            whileHover={{ scale: 1.08, rotate: 2 }}
+            whileTap={{ scale: 0.92, rotate: -8 }}
+            transition={{ type: "spring", stiffness: 450, damping: 16 }}
+            className="absolute bottom-10 left-0 hidden cursor-pointer select-none xl:block xl:-left-16"
+          >
+            <div className="zine-tape -top-3 left-1/2 -translate-x-1/2 rotate-2" />
+            <div className="rounded-xl border-2 border-[#141414] bg-[#fef08a] px-3.5 py-2.5 text-left shadow-[4px_4px_0_#141414]">
+              <div className="text-[10px] font-black uppercase tracking-wider text-[#141414]/70">Lightweight</div>
+              <div className="text-[13px] font-extrabold text-[#141414]">8.89 MB · .NET 9</div>
+            </div>
+          </motion.div>
+
+          {/* Bottom-right zine stamp */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.85, rotate: 6 }}
+            animate={{ opacity: 1, scale: 1, rotate: 5 }}
+            whileHover={{ scale: 1.08, rotate: -2 }}
+            whileTap={{ scale: 0.92, rotate: 8 }}
+            transition={{ type: "spring", stiffness: 450, damping: 16 }}
+            className="absolute bottom-14 right-0 hidden cursor-pointer select-none xl:block xl:-right-16"
+          >
+            <div className="rounded-xl border-2 border-[#141414] bg-[#ddd6fe] px-3.5 py-2.5 text-left shadow-[4px_4px_0_#141414]">
+              <div className="text-[10px] font-black uppercase tracking-wider text-[#d92b4b]">Live AI</div>
+              <div className="text-[13px] font-extrabold text-[#141414]">Gemini + Canvas</div>
             </div>
           </motion.div>
           <motion.a
@@ -229,6 +302,28 @@ export default function HomePage() {
           </motion.div>
         </section>
 
+        {/* Moving Neo-Brutalist Zine Ticker (tilted) */}
+        <div className="my-10 -rotate-3 scale-[1.06] overflow-hidden border-y-[2.5px] border-[#141414] bg-[#ffb800] py-2.5 shadow-[0_4px_0_#141414]">
+          <div className="zine-marquee-track items-center gap-8 text-[13px] font-black uppercase tracking-widest text-[#141414]">
+            {[0, 1].map((dup) => (
+              <div key={dup} className="flex shrink-0 items-center gap-8 pr-8">
+                <span>⚡ Zero Electron Bloat</span>
+                <span>•</span>
+                <span>🎨 Transparent Screen Canvas</span>
+                <span>•</span>
+                <span>🎙️ Gemini Live Voice</span>
+                <span>•</span>
+                <span>☁️ Antigravity Cloud Sandbox</span>
+                <span>•</span>
+                <span>🔐 Local DPAPI Encryption</span>
+                <span>•</span>
+                <span>🪟 Built for Windows 10 &amp; 11</span>
+                <span>•</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
         <PerformanceShowcase
           version={release.version}
           scenarioCount={SCENARIOS.length}
@@ -241,11 +336,104 @@ export default function HomePage() {
         {/* Editorial Capabilities Strip */}
         <HighlightsStrip />
 
+        {/* Gamified XP Progress Bar Divider */}
+        <div className="mx-auto my-6 max-w-[980px] px-4">
+          <div className="flex items-center gap-4 rounded-2xl border-[2.5px] border-[#141414] bg-[#fffdf8] px-5 py-3 shadow-[5px_5px_0_#141414]">
+            <span className="shrink-0 rounded-full border-2 border-[#141414] bg-[#a7f3d0] px-3 py-1 text-[11px] font-black uppercase text-[#141414] shadow-[2px_2px_0_#141414]">
+              LVL 15 · MAX
+            </span>
+            <div className="relative h-4 flex-1 overflow-hidden rounded-full border-2 border-[#141414] bg-[#f6f2e9]">
+              <motion.div
+                initial={{ width: "20%" }}
+                whileInView={{ width: "92%" }}
+                viewport={{ once: false, amount: "some" }}
+                transition={{ duration: 1.2, ease: "easeOut" }}
+                className="h-full bg-gradient-to-r from-[#ffb800] via-[#d92b4b] to-[#a7f3d0]"
+              />
+            </div>
+            <span className="hidden shrink-0 text-[12px] font-black uppercase tracking-wide text-[#141414] sm:inline">
+              +100% Windows Flow
+            </span>
+          </div>
+        </div>
+
         {/* Unified Single-Brand Animated Use-Case Showcase + Download */}
         <UseCaseShowcase release={release} />
 
+        {/* Before vs. After Comparison */}
+        <DiffSection />
+
+        {/* Scrapbook Visual Showcase */}
+        <ShowcaseStrip />
+
+        {/* Floating Bouncing Interactive Combo Badges */}
+        <div className="mx-auto mb-10 flex max-w-[980px] flex-wrap items-center justify-center gap-4 px-4">
+          {[
+            { label: "⚡ 0ms Hover", bg: "bg-[#fef08a]", delay: 0 },
+            { label: "🎨 Live Ink", bg: "bg-[#ddd6fe]", delay: 0.2 },
+            { label: "🔐 DPAPI Safe", bg: "bg-[#fbcfe8]", delay: 0.4 },
+          ].map((item) => (
+            <motion.button
+              key={item.label}
+              type="button"
+              onClick={() => setCombo((c) => c + 1)}
+              animate={{ y: [0, -6, 0] }}
+              whileHover={{ scale: 1.08, rotate: -2 }}
+              whileTap={{ scale: 0.88, rotate: 3 }}
+              transition={{ duration: 2.2, repeat: Infinity, delay: item.delay, ease: "easeInOut" }}
+              className={`cursor-pointer select-none rounded-full border-2 border-[#141414] ${item.bg} px-4 py-1.5 text-[12px] font-black uppercase text-[#141414] shadow-[3px_3px_0_#141414]`}
+            >
+              {item.label}
+            </motion.button>
+          ))}
+          {combo > 0 && (
+            <motion.div
+              key={combo}
+              initial={{ scale: 0.6, rotate: -8 }}
+              animate={{ scale: 1, rotate: 3 }}
+              transition={{ type: "spring", stiffness: 500, damping: 14 }}
+              className="rounded-full border-2 border-[#141414] bg-[#d92b4b] px-3.5 py-1.5 text-[12px] font-black uppercase text-white shadow-[3px_3px_0_#141414]"
+            >
+              COMBO x{combo} 🔥
+            </motion.div>
+          )}
+        </div>
+
         {/* Matching Single-Theme FAQ */}
         <FaqSection />
+
+        {/* Big Unique Tilted Zine Callout Banner */}
+        <section id="download" className="mx-auto max-w-[980px] px-4 pb-16 pt-4">
+          <div className="relative -rotate-1 rounded-[24px] border-[3px] border-[#141414] bg-[#d92b4b] p-8 text-center shadow-[8px_8px_0_#141414] sm:p-12">
+            <div className="zine-tape -top-3 left-10 -rotate-3" />
+            <div className="zine-tape -top-3 right-10 rotate-3" />
+            <span className="mb-4 inline-flex rotate-2 items-center gap-2 rounded-full border-2 border-[#141414] bg-[#ffb800] px-4 py-1 text-[12px] font-black uppercase tracking-wider text-[#141414] shadow-[3px_3px_0_#141414]">
+              🚀 Free Launch Edition
+            </span>
+            <h2 className="mx-auto mb-3 max-w-[680px] text-[clamp(30px,5vw,52px)] font-black leading-[1.02] tracking-[-0.04em] !text-white">
+              Ready to upgrade your Windows desktop?
+            </h2>
+            <p className="mx-auto mb-7 max-w-[520px] text-[15.5px] font-medium !text-white/90">
+              Install in 10 seconds, zero Electron bloat, and 100% free with your own Gemini key.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <a
+                href={release.url}
+                className="inline-flex h-[52px] items-center justify-center gap-2.5 rounded-full border-[2.5px] border-[#141414] bg-[#ffb800] px-7 text-[15px] font-black text-[#141414] shadow-[5px_5px_0_#141414] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#141414]"
+              >
+                <WinIcon className="h-4 w-4" />
+                <span>Download v{release.version} Free</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => setPricingOpen(true)}
+                className="inline-flex h-[52px] cursor-pointer items-center justify-center rounded-full border-[2.5px] border-[#141414] bg-[#fffdf8] px-6 text-[14.5px] font-bold text-[#141414] shadow-[5px_5px_0_#141414] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#141414]"
+              >
+                View Free Pass ($0)
+              </button>
+            </div>
+          </div>
+        </section>
       </main>
 
       <Footer release={release} />

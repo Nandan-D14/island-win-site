@@ -69,20 +69,20 @@ export function UseCaseShowcase({ release }: { release: ReleaseManifest }) {
               Circle an error in VS Code, sketch over a chart, or underline a formula—Island composites your ink with your screen automatically. When Gemini answers, it draws animated click-through arrows, boxes, and numbered steps right over your Windows apps.
             </p>
             <div className="flex flex-wrap gap-2">
-              <span className="rounded-full border border-[rgba(89,46,63,0.12)] bg-white/60 px-3.5 py-1.5 text-[12.5px] text-[#4a4a4a]">
-                Click-through WS_EX_TRANSPARENT
+              <span className="rounded-full border border-[#141414] bg-[#fef08a] px-3.5 py-1.5 text-[12px] font-bold text-[#141414] shadow-[2px_2px_0_#141414]">
+                Draw on Screen
               </span>
-              <span className="rounded-full border border-[rgba(89,46,63,0.12)] bg-white/60 px-3.5 py-1.5 text-[12.5px] text-[#4a4a4a]">
-                0..1000 DPI-Safe Coords
+              <span className="rounded-full border border-[#141414] bg-[#a7f3d0] px-3.5 py-1.5 text-[12px] font-bold text-[#141414] shadow-[2px_2px_0_#141414]">
+                Pixel-Sharp
               </span>
-              <span className="rounded-full border border-dashed border-[#ad314d]/30 bg-white/40 px-3.5 py-1.5 text-[12.5px] text-[#ad314d]">
-                Works in Voice &amp; Chat
+              <span className="rounded-full border border-[#141414] bg-[#ddd6fe] px-3.5 py-1.5 text-[12px] font-bold text-[#141414] shadow-[2px_2px_0_#141414]">
+                Voice + Chat
               </span>
             </div>
           </div>
 
           {/* Animated SVG vector drawing loop */}
-          <div className="relative overflow-hidden rounded-[18px] border border-white/10 bg-[#0b0c10] p-5">
+          <div className="relative overflow-hidden rounded-[18px] border-2 border-[#141414] bg-[#fffdf8] p-5 shadow-[4px_4px_0_#141414]">
             <div className="mb-3 flex items-center justify-between text-[11px] text-white/45">
               <span className="font-mono-code">ScreenCanvas.cs · Live Vector Pass</span>
               <span className="text-[#ff9f0a]">● Animated</span>
@@ -317,65 +317,6 @@ export function UseCaseShowcase({ release }: { release: ReleaseManifest }) {
           </p>
         </motion.div>
 
-        {/* ROW 4: Download & Verified Auto-Updates (span 6) */}
-        <motion.div
-          id="download"
-          initial={{ opacity: 0.98, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: "some" }}
-          transition={{ duration: 0.45 }}
-          className="brand-card grid grid-cols-1 items-center gap-7 border-[#ff9f0a]/25 p-7 md:col-span-6 md:grid-cols-[1.25fr_1fr] md:p-8"
-        >
-          <div>
-            <div className="mb-2 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#ff9f0a]">
-              Windows 10 &amp; 11 (x64) · Version {release.version}
-            </div>
-            <h3 className="mb-2 text-[clamp(24px,3vw,34px)] font-bold tracking-[-0.03em] text-white">
-              Install in 10 seconds. Auto-updates forever.
-            </h3>
-            <p className="mb-6 text-[14.5px] leading-[1.55] text-[#989ba8]">
-              {release.notes}
-            </p>
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={release.url}
-                className="inline-flex h-[46px] items-center gap-2 rounded-full bg-gradient-to-b from-[#b53250] to-[#94203b] px-6 text-[14px] font-bold text-white shadow-[0_8px_24px_rgba(148,32,60,0.28)] transition hover:brightness-110 active:scale-[0.98]"
-              >
-                <Download className="h-4 w-4" />
-                <span>Download v{release.version} ({release.size_mb} MB)</span>
-              </a>
-              {release.sha256 && (
-                <button
-                  type="button"
-                  onClick={copySha}
-                  className="font-mono-code inline-flex h-[46px] cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4 text-[12px] text-white/80 transition hover:border-[#ff9f0a]/45 hover:text-white"
-                >
-                  {copied ? <Check className="h-3.5 w-3.5 text-[#30d158]" /> : <Copy className="h-3.5 w-3.5 text-[#ff9f0a]" />}
-                  <span>{copied ? "SHA-256 Copied" : `SHA-256: ${release.sha256.slice(0, 12)}…`}</span>
-                </button>
-              )}
-            </div>
-          </div>
-
-          <div className="relative space-y-3 rounded-[16px] border-2 border-[#141414] bg-[#fffdf8] p-5 text-[13px] shadow-[4px_4px_0_#141414]">
-            <div className="zine-tape -top-3 right-6 rotate-3" />
-            {[
-              { n: "1", t: "Extract & run Island.exe", d: "Installs cleanly to %LOCALAPPDATA% — no admin prompt needed." },
-              { n: "2", t: "Paste your free Gemini key", d: "Encrypted locally via Windows DPAPI on first run." },
-              { n: "3", t: "Hover top · Alt×2 · Ctrl+Shift+D", d: "Instant hub, live voice, or transparent Screen Canvas." },
-            ].map((s) => (
-              <div key={s.n} className="flex items-start gap-3">
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#ff9f0a]/20 text-[11px] font-bold text-[#ffbf52]">
-                  {s.n}
-                </span>
-                <div>
-                  <div className="font-semibold text-white">{s.t}</div>
-                  <div className="text-[12px] text-[#8d909e]">{s.d}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   );
