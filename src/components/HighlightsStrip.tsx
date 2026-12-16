@@ -4,14 +4,12 @@ import { motion } from "framer-motion";
 import { LedDotText } from "@/components/LedDotText";
 import {
   Cloud,
-  Cpu,
   Eye,
   FolderKanban,
   Lock,
   Mic,
   Music2,
   PenTool,
-  RefreshCw,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -22,13 +20,11 @@ export const HIGHLIGHT_ITEMS = [
   { icon: Mic, label: "Gemini Live\nVoice" },
   { icon: Cloud, label: "Antigravity\nSandbox" },
   { icon: Eye, label: "Decision 1\nTriage" },
-  { icon: Cpu, label: "Native WPF\n(.NET 9)" },
   { icon: Music2, label: "Synced\nLyrics" },
   { icon: Smartphone, label: "Android\nRemote" },
   { icon: FolderKanban, label: "File Shelf\n& Notes" },
   { icon: ShieldCheck, label: "Privacy\nBlackout" },
   { icon: Lock, label: "DPAPI Local\nEncryption" },
-  { icon: RefreshCw, label: "SHA-256\nAuto-Update" },
   { icon: Sparkles, label: "100% Free\nBYOK Model" },
 ];
 
@@ -43,7 +39,7 @@ export function HighlightsStrip() {
       >
         <img src="/logo.png" alt="" className="h-4 w-4 rounded-full border border-[#141414]" />
         <span className="h-2 w-2 animate-ping rounded-full bg-[#10b981]" />
-        <span>12/12 Modules Online</span>
+        <span>10/10 Modules Online</span>
       </motion.div>
       <motion.h2
         initial={{ opacity: 0.98, y: 12 }}
