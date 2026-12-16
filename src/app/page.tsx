@@ -121,22 +121,6 @@ export default function HomePage() {
             </div>
           </motion.div>
 
-          {/* Bottom-left sticky note */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.85, rotate: -6 }}
-            animate={{ opacity: 1, scale: 1, rotate: -5 }}
-            whileHover={{ scale: 1.08, rotate: 2 }}
-            whileTap={{ scale: 0.92, rotate: -8 }}
-            transition={{ type: "spring", stiffness: 450, damping: 16 }}
-            className="absolute bottom-10 left-0 hidden cursor-pointer select-none xl:block xl:-left-16"
-          >
-            <div className="zine-tape -top-3 left-1/2 -translate-x-1/2 rotate-2" />
-            <div className="rounded-xl border-2 border-[#141414] bg-[#fef08a] px-3.5 py-2.5 text-left shadow-[4px_4px_0_#141414]">
-              <div className="text-[10px] font-black uppercase tracking-wider text-[#141414]/70">Lightweight</div>
-              <div className="text-[13px] font-extrabold text-[#141414]">8.89 MB · .NET 9</div>
-            </div>
-          </motion.div>
-
           {/* Bottom-right zine stamp */}
           <motion.div
             initial={{ opacity: 0, scale: 0.85, rotate: 6 }}
@@ -167,22 +151,6 @@ export default function HomePage() {
                 <div className="text-[10px] font-black uppercase tracking-wider text-[#d92b4b]">Official</div>
                 <div className="text-[13px] font-extrabold text-[#141414]">Win 10 &amp; 11</div>
               </div>
-            </div>
-          </motion.div>
-
-          {/* Bottom-left sticky note */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.85, rotate: -6 }}
-            animate={{ opacity: 1, scale: 1, rotate: -5 }}
-            whileHover={{ scale: 1.08, rotate: 2 }}
-            whileTap={{ scale: 0.92, rotate: -8 }}
-            transition={{ type: "spring", stiffness: 450, damping: 16 }}
-            className="absolute bottom-10 left-0 hidden cursor-pointer select-none xl:block xl:-left-16"
-          >
-            <div className="zine-tape -top-3 left-1/2 -translate-x-1/2 rotate-2" />
-            <div className="rounded-xl border-2 border-[#141414] bg-[#fef08a] px-3.5 py-2.5 text-left shadow-[4px_4px_0_#141414]">
-              <div className="text-[10px] font-black uppercase tracking-wider text-[#141414]/70">Lightweight</div>
-              <div className="text-[13px] font-extrabold text-[#141414]">8.89 MB · .NET 9</div>
             </div>
           </motion.div>
 
