@@ -121,21 +121,6 @@ export default function HomePage() {
             </div>
           </motion.div>
 
-          {/* Bottom-right zine stamp */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.85, rotate: 6 }}
-            animate={{ opacity: 1, scale: 1, rotate: 5 }}
-            whileHover={{ scale: 1.08, rotate: -2 }}
-            whileTap={{ scale: 0.92, rotate: 8 }}
-            transition={{ type: "spring", stiffness: 450, damping: 16 }}
-            className="absolute bottom-14 right-0 hidden cursor-pointer select-none xl:block xl:-right-16"
-          >
-            <div className="rounded-xl border-2 border-[#141414] bg-[#ddd6fe] px-3.5 py-2.5 text-left shadow-[4px_4px_0_#141414]">
-              <div className="text-[10px] font-black uppercase tracking-wider text-[#d92b4b]">Live AI</div>
-              <div className="text-[13px] font-extrabold text-[#141414]">Gemini + Canvas</div>
-            </div>
-          </motion.div>
-
           {/* Right die-cut Stamp sticker */}
           <motion.div
             initial={{ opacity: 0, scale: 0.8, rotate: 10 }}
@@ -154,20 +139,6 @@ export default function HomePage() {
             </div>
           </motion.div>
 
-          {/* Bottom-right zine stamp */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.85, rotate: 6 }}
-            animate={{ opacity: 1, scale: 1, rotate: 5 }}
-            whileHover={{ scale: 1.08, rotate: -2 }}
-            whileTap={{ scale: 0.92, rotate: 8 }}
-            transition={{ type: "spring", stiffness: 450, damping: 16 }}
-            className="absolute bottom-14 right-0 hidden cursor-pointer select-none xl:block xl:-right-16"
-          >
-            <div className="rounded-xl border-2 border-[#141414] bg-[#ddd6fe] px-3.5 py-2.5 text-left shadow-[4px_4px_0_#141414]">
-              <div className="text-[10px] font-black uppercase tracking-wider text-[#d92b4b]">Live AI</div>
-              <div className="text-[13px] font-extrabold text-[#141414]">Gemini + Canvas</div>
-            </div>
-          </motion.div>
           <motion.a
             href="#performance-title"
             initial={{ opacity: 0, y: 12, rotate: -1.5 }}
